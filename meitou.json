@@ -1,0 +1,10 @@
+{
+  "id": "drop-hotkey",
+  "version": "0.2.0",
+  "apiVersion": 3,
+  "gameVersion": ">=0.27.1",
+  "assemblies": [
+    "DropHotkey.dll"
+  ],
+  "entry": "DropHotkey.DropHotkeyMod"
+}

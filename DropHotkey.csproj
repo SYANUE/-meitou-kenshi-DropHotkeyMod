@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>preview</LangVersion>
+    <AssemblyName>DropHotkey</AssemblyName>
+    <RootNamespace>DropHotkey</RootNamespace>
+    <MeitouDir Condition="'$(MeitouDir)' == ''">$(MSBuildThisFileDirectory)lib</MeitouDir>
+  </PropertyGroup>
+
+  <!-- Nightly builds do not publish the reference NuGet package. Point MeitouDir
+       at the installed v0.27.1-nightly.20261211.2 managed-assembly directory. -->
+  <ItemGroup>
+    <Reference Include="MeitouClient">
+      <HintPath>$(MeitouDir)/MeitouClient.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Meitou.Simulation">
+      <HintPath>$(MeitouDir)/Meitou.Simulation.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Meitou.Core">
+      <HintPath>$(MeitouDir)/Meitou.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Meitou.Data">
+      <HintPath>$(MeitouDir)/Meitou.Data.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(MeitouDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ValidateMeitouReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MeitouDir)/MeitouClient.dll')" Text="Missing $(MeitouDir)/MeitouClient.dll. Set -p:MeitouDir to the installed MeitouClient managed assembly directory." />
+    <Error Condition="!Exists('$(MeitouDir)/Meitou.Simulation.dll')" Text="Missing $(MeitouDir)/Meitou.Simulation.dll." />
+    <Error Condition="!Exists('$(MeitouDir)/Meitou.Core.dll')" Text="Missing $(MeitouDir)/Meitou.Core.dll." />
+    <Error Condition="!Exists('$(MeitouDir)/Meitou.Data.dll')" Text="Missing $(MeitouDir)/Meitou.Data.dll." />
+    <Error Condition="!Exists('$(MeitouDir)/0Harmony.dll')" Text="Missing $(MeitouDir)/0Harmony.dll." />
+  </Target>
+</Project>
